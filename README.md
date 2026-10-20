@@ -1,6 +1,6 @@
 # Selenium Automation with C#
 
-A C# and Selenium QA portfolio with a three-scenario login smoke suite for Sauce Demo. The original learning exercises are preserved in a separate examples project.
+A C# and Selenium QA portfolio with six application scenarios covering login and shopping cart behavior on Sauce Demo, plus two checks for the debugging tools. The original learning exercises are preserved in a separate examples project.
 
 ## Technology
 
@@ -17,9 +17,9 @@ tests/
   SeleniumAutomation.Tests/
     Configuration/           Environment-based application URL and headless setting
     Infrastructure/          Browser lifecycle, HTML reporting, and run artifacts
-    Pages/                   Login and Products page objects
-    TestData/                Public practice accounts and typed JSON website content
-    Tests/                   Login smoke scenarios and assertions
+    Pages/                   Login, Products, Cart, and shared cart-header component
+    TestData/                Practice accounts, product expectations, and JSON website text
+    Tests/                   Login, cart, and debugging-tool checks
 examples/
   SeleniumAutomation.Examples/
     Browser/                 Browser options, navigation, windows, and tabs
@@ -57,7 +57,13 @@ dotnet build SeleniumAutomation.sln --no-restore
 dotnet test tests/SeleniumAutomation.Tests/SeleniumAutomation.Tests.csproj
 ```
 
-This opens Chrome for Testing and verifies successful login, rejection of an incorrect password, and rejection of a locked user on [Sauce Demo](https://www.saucedemo.com/). Selenium downloads the test browser and matching driver on the first run. The practice credentials are published by that application.
+This opens Chrome for Testing and runs login, cart, and debugging-tool checks. Application coverage includes valid and rejected login, adding one product, removing the last product, and adding two different products on [Sauce Demo](https://www.saucedemo.com/). Cart assertions check names, prices, quantities, and the badge count. Selenium downloads the test browser and matching driver on the first run. The practice credentials are published by that application.
+
+To run only the cart scenarios:
+
+```powershell
+dotnet test tests/SeleniumAutomation.Tests/SeleniumAutomation.Tests.csproj --filter "TestCategory=Cart"
+```
 
 To run without browser windows in PowerShell:
 
@@ -67,7 +73,7 @@ dotnet test tests/SeleniumAutomation.Tests/SeleniumAutomation.Tests.csproj
 Remove-Item Env:TEST_HEADLESS
 ```
 
-In VS Code's Testing panel, expand `SeleniumAutomation.Tests` and `LoginTests` to select one case or the whole fixture. For breakpoints, choose **Debug Test**. See the [login suite coverage and workflow](docs/login-suite.md) for the test matrix, configuration, artifact paths, and limitations.
+In VS Code's Testing panel, expand `SeleniumAutomation.Tests`, then `LoginTests` or `CartTests`, to select one case or the whole fixture. For breakpoints, choose **Debug Test**. See the [login suite coverage and workflow](docs/login-suite.md) for configuration, artifact paths, and reporting details.
 
 ## Working with the examples
 

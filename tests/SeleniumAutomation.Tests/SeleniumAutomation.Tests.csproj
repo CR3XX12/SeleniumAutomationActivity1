@@ -15,7 +15,7 @@
     <PackageReference Include="Selenium.Support" Version="4.35.0" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="TestData/Content/*.json">
+    <None Update="TestData/**/*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

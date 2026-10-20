@@ -16,6 +16,8 @@ internal static class BrowserFactory
         options.AddArgument("--window-size=1280,900");
         options.AddUserProfilePreference("credentials_enable_service", false);
         options.AddUserProfilePreference("profile.password_manager_enabled", false);
+        // Sauce Demo uses public credentials; avoid Chrome's password-warning UI in the temporary test profile.
+        options.AddUserProfilePreference("profile.password_manager_leak_detection", false);
         if (settings.Headless)
         {
             options.AddArgument("--headless=new");

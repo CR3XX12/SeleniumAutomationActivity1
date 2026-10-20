@@ -93,17 +93,39 @@ public sealed class BrowserActions
         [CallerMemberName] string member = "",
         [CallerLineNumber] int line = 0)
     {
+        return Elements(action, locator, elements => elements.Count, 1, sourceFile, member, line);
+    }
+
+    public T Elements<T>(string action, By locator, Func<IReadOnlyList<IWebElement>, T> operation,
+        int minimumCount = 0,
+        [CallerFilePath] string sourceFile = "",
+        [CallerMemberName] string member = "",
+        [CallerLineNumber] int line = 0)
+    {
         return Run(action, locator, () =>
         {
             var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(15));
             var elements = wait.Until(browser =>
             {
                 var matches = browser.FindElements(locator);
-                return matches.Count > 0 ? matches : null;
+                return matches.Count >= minimumCount ? matches : null;
             });
             logInfo($"Locator: {locator} | Matches: {elements.Count} | Target: all matched elements (collection)");
             highlighter.Show(elements);
-            return elements.Count;
+            return operation(elements);
+        }, sourceFile, member, line);
+    }
+
+    public void WaitForAbsent(string action, By locator,
+        [CallerFilePath] string sourceFile = "",
+        [CallerMemberName] string member = "",
+        [CallerLineNumber] int line = 0)
+    {
+        Run(action, locator, () =>
+        {
+            var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(15));
+            wait.Until(browser => browser.FindElements(locator).Count == 0);
+            logInfo($"Locator: {locator} | Matches: 0 | Target: element absent");
         }, sourceFile, member, line);
     }
 

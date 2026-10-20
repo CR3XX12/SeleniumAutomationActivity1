@@ -104,6 +104,6 @@ This project keeps the latest five executions independently of the examples proj
 
 ## Limits and next steps
 
-These three scenarios are a login smoke suite, not complete authentication or security coverage. They do not cover cart and checkout, blank fields, logout, session persistence, accessibility, API behavior, or multiple browsers. An external outage or application change can fail the suite.
+These three scenarios are a login smoke suite, not complete authentication or security coverage. They do not cover blank fields, logout, session persistence, accessibility, API behavior, or multiple browsers. Separate cart scenarios cover adding and removing products; checkout is still outside the suite. An external outage or application change can fail the suite.
 
-Next: expand cart and checkout user journeys, then introduce CI in separate commits.
+Next: introduce CI, then extend checkout coverage in another focused change.

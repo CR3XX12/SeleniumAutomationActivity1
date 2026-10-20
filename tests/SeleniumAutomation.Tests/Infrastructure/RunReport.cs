@@ -13,7 +13,7 @@ internal sealed class RunReport
     {
         var reporter = new ExtentSparkReporter(Path);
         reporter.Config.DocumentTitle = "Selenium portfolio test results";
-        reporter.Config.ReportName = "Sauce Demo login smoke suite";
+        reporter.Config.ReportName = "Sauce Demo portfolio suite";
         extent.AttachReporter(reporter);
         extent.AddSystemInfo("Framework", "NUnit / Selenium C#");
     }
